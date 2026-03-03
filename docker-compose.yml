@@ -4,11 +4,11 @@ services:
     ports:
       - ${PGPORT:-5432}:5432
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_data:/var/lib/postgresql
     environment:
-      - POSTGRES_PASSWORD=${PGPASS:-postgres}
-      - POSTGRES_USER=${PGUSER:-postgres}
-      - POSTGRES_DB=${PGDB:-postgres}
+      POSTGRES_PASSWORD: ${PGPASS:-postgres}
+      POSTGRES_USER: ${PGUSER:-postgres}
+      POSTGRES_DB: ${PGDB:-postgres}
       
 volumes:
   postgres_data:
